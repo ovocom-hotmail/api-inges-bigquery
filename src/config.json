@@ -1,0 +1,10 @@
+{
+  "api_url": "http://retailcheck.app:8181",
+  "auth_user": "api.openplaza",
+  "auth_pass": "##35rR0p14z4",
+  "default_mall": "%",
+  "timeout": 60,
+  "start_date": "20260803 12:00:05",
+  "max_hours": 12,
+  "lag_hours": 1
+}

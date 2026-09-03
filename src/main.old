@@ -1,0 +1,83 @@
+import requests
+import pandas as pd
+
+# --- 1. Obtener Token ---
+def get_token():
+    url = "http://retailcheck.app:8181/api/token"
+    auth = ("api.openplaza", "##35rR0p14z4")  # reemplaza con credenciales reales
+
+    response = requests.post(url, 
+                             auth=auth,
+                             verify=False,   # ignora verificación SSL
+                             timeout=10)
+    response.raise_for_status()
+
+    token = response.json()  # el API devuelve un string con el token
+    print("Token obtenido:", token)
+    return token
+
+# --- 2. Consumir datos de Estructura ---
+def get_estructura(token):
+    url = "http://retailcheck.app:8181/api/estructura"
+    #url = "http://retailcheck.app:8181/api/ValoresFlujoInsertadoLite"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json"
+    }
+    body = {
+        "USUARIO": "api.openplaza",
+        "MALL": "%",
+        "FECHA_INI": "20260818 00:00:00",
+        "FECHA_FIN": "20260818 23:00:00"
+    }
+
+    response = requests.post(url, headers=headers, json=body, timeout=60)
+    print("Status:", response.status_code)
+    response.raise_for_status()
+
+    data = response.json()
+    print("Primeros registros:", data[:2])
+    return data
+
+# ---  Consumir datos de Flujo ---
+def get_valores_flujo(token):
+    #url = "http://retailcheck.app:8181/api/estructura"
+    url = "http://retailcheck.app:8181/api/ValoresFlujoInsertadoLite"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json"
+    }
+    body = {
+        "USUARIO": "api.openplaza",
+        "MALL": "%",
+        "FECHA_INI": "20260818 00:00:00",
+        "FECHA_FIN": "20260818 23:00:00"
+    }
+
+    response = requests.post(url, headers=headers, json=body, timeout=60)  # POST y timeout más largo
+    print("Status:", response.status_code)
+    response.raise_for_status()
+
+    data = response.json()
+    print("Primeros registros:", data[:2])
+    return data
+
+
+# --- 3. Guardar en CSV ---
+def save_to_estructura(data, filename="estructura.csv"):
+    df = pd.DataFrame(data)
+    df.to_csv(filename, index=False)
+    print(f"Datos exportados a {filename}")
+
+def save_to_flujos(data, filename="flujos.csv"):
+    df = pd.DataFrame(data)
+    df.to_csv(filename, index=False)
+    print(f"Datos exportados a {filename}")
+
+# --- Ejecución ---
+if __name__ == "__main__":
+    token = get_token()
+    data = get_estructura(token)
+    save_to_estructura(data)
+    data = get_valores_flujo(token)
+    save_to_flujos(data)
