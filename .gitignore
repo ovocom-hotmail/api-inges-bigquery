@@ -1,5 +1,14 @@
 .venv/
 __pycache__/
 *.pyc
+*.pyo
+*.log
+
+data/
+logs/
+
+.vscode/
+
 .env
-.env.*
+
+.pytest_cache/
