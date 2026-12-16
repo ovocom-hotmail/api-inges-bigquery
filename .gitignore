@@ -1,14 +1,20 @@
+# Entornos virtuales
 .venv/
+venv/
+
+# Python
 __pycache__/
 *.pyc
-*.pyo
-*.log
+.pytest_cache/
 
+# Archivos generados
 data/
 logs/
+respaldo/
 
-.vscode/
-
+# Credenciales
+credentials/
 .env
 
-.pytest_cache/
+# Configuración del editor
+.vscode/

@@ -4,8 +4,12 @@
   "max_retries": 3,
   "backoff_factor": 1.0,
   "verify_ssl": false,
-  "start_date": "20261203 00:00:03",
+  "start_date": "20261205 00:00:05",
   "max_hours": 24,
   "lag_hours": 1,
-  "default_mall": "%"
+  "default_mall": "%",
+  "gcp_project_id": "tc-sc-bi-bigdata-dp-opn-prod",
+  "bq_dataset": "Technical_Tests",
+  "landing_estructura": "sdi_estructura",
+  "landing_flujos": "sdi_flujos"
 }

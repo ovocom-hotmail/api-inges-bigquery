@@ -1,29 +1,81 @@
 import logging
 import os
 from datetime import datetime
-from typing import Any
 
 import pandas as pd
 
 
-def save_to_csv(data: list[dict[str, Any]] | None, prefix: str, output_dir: str = "data") -> tuple[bool, int]:
+def dataframe_from_data(data):
+
     if data is None:
-        logging.error(f"No se pudo guardar {prefix} porque hubo error sistémico en la consulta.")
+        return None
+
+    return pd.DataFrame(data)
+
+
+def save_to_csv(
+    data,
+    prefix,
+    output_dir="data"
+):
+
+    if data is None:
+
+        logging.error(
+            f"No se pudo guardar "
+            f"{prefix} porque hubo error "
+            f"sistémico en la consulta."
+        )
+
         return False, 0
 
     if not data:
-        logging.warning(f"No hay datos para {prefix}, no se genera CSV.")
+
+        logging.warning(
+            f"No hay datos para "
+            f"{prefix}, no se genera CSV."
+        )
+
         return True, 0
 
-    os.makedirs(output_dir, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d%H%M")
-    filename = os.path.join(output_dir, f"{prefix}_{timestamp}.csv")
+    os.makedirs(
+        output_dir,
+        exist_ok=True
+    )
+
+    timestamp = (
+        datetime.now()
+        .strftime("%Y%m%d%H%M")
+    )
+
+    filename = os.path.join(
+        output_dir,
+        f"{prefix}_{timestamp}.csv"
+    )
 
     try:
+
         df = pd.DataFrame(data)
-        df.to_csv(filename, index=False)
-        logging.info(f"Datos exportados a {filename} ({len(df)} registros)")
+
+        df.to_csv(
+            filename,
+            index=False
+        )
+
+        logging.info(
+            f"Datos exportados a "
+            f"{filename} "
+            f"({len(df)} registros)"
+        )
+
         return True, len(df)
+
     except Exception as e:
-        logging.error(f"Error al guardar {prefix}: {e}", exc_info=True)
+
+        logging.error(
+            f"Error al guardar "
+            f"{prefix}: {e}",
+            exc_info=True
+        )
+
         return False, 0
